@@ -9,11 +9,13 @@ import ApiResponse from "../utils/ApiResponse.js";
  * ==========================================================
  * POST /api/v1/reservations
  */
-
 export const createReservation = asyncHandler(async (req, res) => {
   const reservation = await reservationService.createReservation({
-    memberId: req.body.memberId || req.user.userId,
-    bookId: req.body.bookId || req.params.bookId,
+    // Always use the authenticated student, never a client-provided memberId.
+    memberId: req.user.userId,
+
+    // Works for both POST /reservations/:bookId and POST /reservations.
+    bookId: req.params.bookId || req.body?.bookId,
   });
 
   res.status(201).json(
@@ -24,7 +26,6 @@ export const createReservation = asyncHandler(async (req, res) => {
     )
   );
 });
-
 /**
  * ==========================================================
  * Get All Reservations
