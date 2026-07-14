@@ -45,29 +45,36 @@ const authenticate = asyncHandler(async (req, res, next) => {
   }
 
   /**
-   * ==========================================================
-   * Verify JWT Token
-   * ==========================================================
-   */
+ * ==========================================================
+ * Verify JWT Token
+ * ==========================================================
+ */
 
- try {
-  const decoded = jwt.verify(token, process.env.JWT_ACCESS_SECRET);
-  // ...
-} catch {
-  throw new ApiError(401, "Invalid or expired access token.");
+let decoded;
+
+try {
+  decoded = jwt.verify(
+    token,
+    process.env.JWT_ACCESS_SECRET
+  );
+} catch (error) {
+  throw new ApiError(
+    401,
+    "Invalid or expired access token."
+  );
 }
-  /**
-   * ==========================================================
-   * Find User
-   * ==========================================================
-   */
 
-  const user = await userRepository.findUserById(decoded.userId);
+/**
+ * ==========================================================
+ * Find User
+ * ==========================================================
+ */
 
-  if (!user) {
-    throw new ApiError(401, "User not found.");
-  }
+const user = await userRepository.findUserById(decoded.userId);
 
+if (!user) {
+  throw new ApiError(401, "User not found.");
+}
   /**
    * ==========================================================
    * Check Account Status
