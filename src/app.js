@@ -67,6 +67,8 @@ console.log("Allowed Origins:", allowedOrigins);
 app.use(
   cors({
     origin: (origin, callback) => {
+       console.log("CLIENT_URL:", process.env.CLIENT_URL);
+console.log("Allowed Origins:", allowedOrigins);
       // Allow requests without an Origin header
       // (Postman, server-to-server, mobile apps)
       if (!origin) {

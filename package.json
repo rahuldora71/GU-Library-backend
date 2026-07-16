@@ -7,8 +7,8 @@
   "author": "Rahul Dora",
   "license": "ISC",
   "scripts": {
-    "dev": "nodemon src/server.js",
-    "start": "node src/server.js",
+    "dev": "node init && nodemon src/server.js",
+    "start": "node init && node src/server.js",
     "lint": "eslint .",
     "test": "jest"
   },

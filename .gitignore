@@ -1,6 +1,5 @@
 node_modules/
 
-.env
 
 coverage/
 
@@ -10,10 +9,10 @@ logs/
 
 dist/
 
-.vscode/
 
 .DS_Store
 
 npm-debug.log*
 
 package-lock.json
+config.bat
